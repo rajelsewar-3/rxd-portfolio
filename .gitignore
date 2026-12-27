@@ -1,0 +1,8 @@
+node_modules/
+preview*.jpg
+*.log
+.env*
+Thumbs.db
+
+preview*.png
+preview-archive/

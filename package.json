@@ -1,0 +1,13 @@
+{
+  "name": "rxd",
+  "version": "1.0.0",
+  "description": "R-Xtreme Digital creator portfolio",
+  "scripts": {
+    "test": "node test.cjs"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  },
+  "private": true
+}
