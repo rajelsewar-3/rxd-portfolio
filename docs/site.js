@@ -207,14 +207,6 @@ if('IntersectionObserver' in window && !motion.matches){
   document.querySelectorAll('.card,.skeletons,.letter,.section-intro,.forecast-intro').forEach(el=>reveal.observe(el))
 }
 
-function menu(open){
-  $('#nav').classList.toggle('open',open)
-  $('#menu').setAttribute('aria-expanded',String(open))
-  $('#menu').textContent=open?'×':'☰'
-}
-$('#menu').onclick = ()=>menu(!$('#nav').classList.contains('open'))
-$('header').addEventListener('click',event=>{if(event.target.closest('a')) menu(false)})
-document.addEventListener('keydown',event=>{if(event.key==='Escape') menu(false)})
 const links = [...document.querySelectorAll('nav a')]
 const sections = links.map(link=>$(link.hash))
 let tops, height, bottom, last=-1, pending=false

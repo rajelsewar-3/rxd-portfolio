@@ -51,11 +51,12 @@ main a,main button{scroll-margin-block:90px}
 .still{width:auto;height:34.55%;position:absolute;top:32.2%;filter:drop-shadow(0 0 30px #248ed412)}
 .started video{opacity:1}
 .started .still{visibility:hidden}
-h1{
+.intro-title{
   position:absolute;top:calc(50% + min(23vh,21vw));left:50%;transform:translate(-50%,-50%);
-  margin:0;text-transform:uppercase;font-size:clamp(12px,min(2.2vh,3.8vw),28px);
-  letter-spacing:.38em;padding-left:.38em;white-space:nowrap
+  width:90%;text-align:center;font-size:clamp(12px,min(2.2vh,3.8vw),28px)
 }
+.intro-title span{text-transform:uppercase;letter-spacing:.38em;padding-left:.38em}
+.intro-title h1{margin:.45em auto 0;color:var(--muted);font-size:clamp(12px,min(1.75vh,3.55vw),21px);font-weight:600;text-wrap:balance}
 .player{display:flex;gap:10px}
 .controls{position:absolute;bottom:6%;z-index:1}
 .player button,.up{display:grid;place-items:center;width:48px;height:48px}
@@ -152,8 +153,11 @@ p{font:400 clamp(17px,1.4vw,23px)/1.6 Arial,sans-serif;color:var(--muted);margin
 #niche-copy p:last-child{display:inline}
 #playlists{scroll-margin-top:100px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,30px)}
+.series-link{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;padding:12px 2px;font-size:clamp(15px,1.45vw,21px)}
+.series-link span+span{font-size:clamp(12px,1vw,15px);color:var(--accent);white-space:nowrap}
+.series-link:hover span+span{text-decoration:underline;text-underline-offset:4px}
 .card{
-  position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;
+  display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;
   color:#fff;border-radius:16px;background:#1c1d22;box-shadow:var(--shadow);
   transition:transform .2s ease-out,box-shadow .35s
 }
@@ -212,7 +216,7 @@ footer svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8
   .intro-scene{animation:recede linear both;animation-timeline:--exit;animation-range:exit 5% exit 58%}
  }
  :is(.letter,.section-intro,.forecast-intro,.card,.skeletons).arrived{animation:enter .54s cubic-bezier(.2,.7,.2,1) backwards}
- .card.arrived:nth-child(even){animation-delay:.08s}
+ .series:nth-child(even) .card.arrived{animation-delay:.08s}
  .card img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
  .card:after,.skeleton:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 27%,#9ad3ff12,transparent 73%);transform:translateX(-110%)}
  .card:is(:hover,:focus-visible):after{animation:sweep .85s ease-out}
@@ -244,7 +248,7 @@ footer svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8
 }
 @media(max-width:700px){
  .grid{grid-template-columns:1fr}
- .card.arrived:nth-child(even){animation-delay:0s}
+ .series:nth-child(even) .card.arrived{animation-delay:0s}
  .number{font-size:11px;gap:6px}
 }
 @media(max-width:420px),(min-width:701px) and (max-width:860px){
@@ -260,8 +264,16 @@ footer svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8
 @media(max-height:470px){
  .controls{bottom:3%}
  .scroll{display:flex;gap:8px}
- h1{top:74%}
+ .intro-title{top:76%}
  nav.open{gap:0;padding:4px}
+}
+@media(max-height:440px){
+ .intro-title span{display:none}
+ .intro-title h1{margin:0}
+}
+@media(max-width:350px){
+ .series-link span+span{font-size:0}
+ .series-link span+span:after{content:"→";font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){
  :root{scroll-behavior:auto}
