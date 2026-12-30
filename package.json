@@ -1,7 +1,7 @@
 {
   "name": "rxd",
   "version": "1.0.0",
-  "description": "R xtream Digital creator portfolio",
+  "description": "R xtreme Digital creator portfolio",
   "scripts": {
     "test": "node test.cjs"
   },
