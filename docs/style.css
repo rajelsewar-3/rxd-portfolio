@@ -55,7 +55,7 @@ main a,main button{scroll-margin-block:90px}
   position:absolute;top:calc(50% + min(23vh,21vw));left:50%;transform:translate(-50%,-50%);
   width:90%;text-align:center;font-size:clamp(12px,min(2.2vh,3.8vw),28px)
 }
-.intro-title span{text-transform:uppercase;letter-spacing:.38em;padding-left:.38em}
+.intro-title span{letter-spacing:.38em;padding-left:.38em}
 .intro-title h1{margin:.45em auto 0;color:var(--muted);font-size:clamp(12px,min(1.75vh,3.55vw),21px);font-weight:600;text-wrap:balance}
 .player{display:flex;gap:10px}
 .controls{position:absolute;bottom:6%;z-index:1}

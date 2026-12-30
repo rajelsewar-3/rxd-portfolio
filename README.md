@@ -1,4 +1,4 @@
-﻿# R-Xtreme Digital
+﻿# R xtream Digital
 
 Open docs/index.html in a browser. The docs folder is the complete site. No build or server is required. For the optional layout tests, install Node.js, Chrome and Edge, then run `npm.cmd ci` and `npm.cmd test` from this folder.
 
