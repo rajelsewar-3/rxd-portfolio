@@ -36,7 +36,7 @@ async function test(channel){
         await document.fonts.ready
         return {
           title:document.title,description:meta('description'),image,
-          heading:[...document.querySelectorAll('h1')].map(h=>h.textContent),
+          heading:[...document.querySelectorAll('h1')].map(h=>h.getAttribute('aria-label') || h.textContent.trim()),
           canonical:document.querySelector('link[rel=canonical]').href,
           dimensions:[preview.naturalWidth,preview.naturalHeight],
           schema:JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent),
@@ -68,16 +68,19 @@ async function test(channel){
       }else{
         assert.equal(data.schema.video['@type'],'VideoObject')
         assert.equal(data.schema.mainEntity['@type'],'Person')
+        assert.equal(await page.getByRole('heading',{level:1,name:'R xtreme Digital'}).count(),1)
+        assert.equal((await page.locator('.intro-scene').innerText()).trim(),'')
       }
       for(const [width,height] of [[320,568],[390,844],[768,1024],[812,375],[1440,900]]){
         await page.setViewportSize({width,height})
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
         if(!i){
           assert(await page.evaluate(()=>{
-            const title=document.querySelector('.intro-title').getBoundingClientRect()
-            return title.top>=document.querySelector('.still').getBoundingClientRect().bottom-1 &&
-              title.bottom<=document.querySelector('.controls').getBoundingClientRect().top
-          }),'intro overlap at '+width)
+            const logo=document.querySelector('.still').getBoundingClientRect()
+            return logo.width>0 && Math.abs(logo.left+logo.width/2-innerWidth/2)<1 &&
+              Math.abs(logo.top+logo.height/2-innerHeight/2)<innerHeight*.01 &&
+              logo.bottom<=document.querySelector('.controls').getBoundingClientRect().top
+          }),'intro logo layout at '+width)
         }else{
           const icon=await page.locator('footer #youtube').boundingBox()
           assert(Math.abs(icon.x+icon.width/2-width/2)<1)
